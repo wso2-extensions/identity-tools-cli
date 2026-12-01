@@ -21,7 +21,6 @@ package claims
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path"
 	"path/filepath"
@@ -50,7 +49,7 @@ func ImportAll(inputDirPath string) {
 		return
 	}
 
-	files, err := ioutil.ReadDir(importFilePath)
+	files, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.CLAIMS, "", fmt.Sprintf("Error reading claim dialects directory: %s", err))
 		utils.MarkResTypeFailure(utils.CLAIMS)
@@ -92,7 +91,7 @@ func ImportAll(inputDirPath string) {
 
 func importClaimDialect(dialectId, dialectUri, importFilePath string) error {
 
-	fileBytes, err := ioutil.ReadFile(importFilePath)
+	fileBytes, err := os.ReadFile(importFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for claim dialect: %s", err)
 	}
@@ -278,7 +277,7 @@ func updateClaim(dialectId, claimId string, claim map[string]interface{}) error 
 	return nil
 }
 
-func removeDeletedDeployedClaimdialect(localFiles []os.FileInfo, deployedClaimDialects []claimDialect) {
+func removeDeletedDeployedClaimdialect(localFiles []os.DirEntry, deployedClaimDialects []claimDialect) {
 
 	if len(deployedClaimDialects) == 0 {
 		return

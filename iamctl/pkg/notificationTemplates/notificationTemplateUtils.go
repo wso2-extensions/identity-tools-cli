@@ -21,8 +21,9 @@ package notificationTemplates
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
+	"os"
 	"path/filepath"
 
 	"github.com/wso2-extensions/identity-tools-cli/iamctl/pkg/utils"
@@ -163,7 +164,7 @@ func createTemplateType(rt utils.ResourceType, displayName string) (string, erro
 	}
 	defer resp.Body.Close()
 
-	respBody, err := ioutil.ReadAll(resp.Body)
+	respBody, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return "", fmt.Errorf("error reading response: %w", err)
 	}
@@ -210,7 +211,7 @@ func writeTemplateTypesList(outputDirPath string, typeNames []string, rt utils.R
 	if err != nil {
 		return fmt.Errorf("error serializing list: %w", err)
 	}
-	if err := ioutil.WriteFile(exportedFileName, data, 0644); err != nil {
+	if err := os.WriteFile(exportedFileName, data, 0644); err != nil {
 		return fmt.Errorf("error writing file: %w", err)
 	}
 	return nil
@@ -226,7 +227,7 @@ func readLocalTemplateTypeNames(importDirPath string, rt utils.ResourceType) ([]
 		return nil, fmt.Errorf("file not found")
 	}
 
-	fileBytes, err := ioutil.ReadFile(matches[0])
+	fileBytes, err := os.ReadFile(matches[0])
 	if err != nil {
 		return nil, fmt.Errorf("error reading file: %w", err)
 	}

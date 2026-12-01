@@ -23,7 +23,7 @@ import (
 	"crypto/tls"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"log"
 	"net/http"
 	"net/url"
@@ -179,7 +179,7 @@ func loadConfigsFromEnvVar() (toolConfigPath string, keywordConfigPath string) {
 
 func loadServerConfigsFromFile(configFilePath string) (serverConfigs ServerConfigs) {
 
-	configFile, err := ioutil.ReadFile(configFilePath)
+	configFile, err := os.ReadFile(configFilePath)
 	if err != nil {
 		log.Fatalln("ERROR: Utils -", err.Error())
 	}
@@ -207,7 +207,7 @@ func loadServerConfigsFromFile(configFilePath string) (serverConfigs ServerConfi
 
 func loadToolConfigsFromFile(configFilePath string) (toolConfigs ToolConfigs) {
 
-	configFile, err := ioutil.ReadFile(configFilePath)
+	configFile, err := os.ReadFile(configFilePath)
 	if err != nil {
 		log.Fatalln("ERROR: Utils -", "Error when reading the tool config file.", err.Error())
 	}
@@ -228,7 +228,7 @@ func loadToolConfigsFromFile(configFilePath string) (toolConfigs ToolConfigs) {
 
 func loadKeywordConfigsFromFile(configFilePath string) (keywordConfigs KeywordConfigs) {
 
-	configFile, err := ioutil.ReadFile(configFilePath)
+	configFile, err := os.ReadFile(configFilePath)
 	if err != nil {
 		log.Fatalln("ERROR: Utils - Error when reading the keyword config file.", err.Error())
 	}
@@ -284,7 +284,7 @@ func getAccessToken(config ServerConfigs) string {
 	}
 	defer resp.Body.Close()
 
-	respBody, err := ioutil.ReadAll(resp.Body)
+	respBody, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.Fatalln("ERROR: Utils -", err)
 	}
@@ -338,7 +338,7 @@ func switchAccessToken(config ServerConfigs, accessToken string) string {
 	}
 	defer resp.Body.Close()
 
-	respBody, err := ioutil.ReadAll(resp.Body)
+	respBody, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.Fatalln("ERROR: Utils -", err)
 	}

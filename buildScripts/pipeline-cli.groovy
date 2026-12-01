@@ -23,7 +23,7 @@ def uploadUrl
 
 import groovy.json.JsonSlurper
 
-node('PRODUCT_ECS') {
+node('USDC-Product') {
     stage('Preparation') { // for display purposes
         // Get some code from a GitHub repository
         checkout([$class: 'GitSCM', branches: [[name: BRANCH]],

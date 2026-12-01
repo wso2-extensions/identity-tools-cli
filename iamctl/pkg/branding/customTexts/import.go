@@ -20,7 +20,6 @@ package customTexts
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -46,7 +45,7 @@ func ImportAll(parentDir string) {
 		utils.MarkResTypeFailure(utils.CUSTOM_TEXTS)
 		return
 	}
-	localScreenDirs, err := ioutil.ReadDir(importFilePath)
+	localScreenDirs, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.CUSTOM_TEXTS, "", fmt.Sprintf("Error reading custom texts directory: %s", err))
 		utils.MarkResTypeFailure(utils.CUSTOM_TEXTS)
@@ -81,7 +80,7 @@ func importCustomTextScreen(screen, screenDir string, deployedLocales map[string
 		utils.PrintLog(utils.LogLevelInfo, utils.CUSTOM_TEXTS, screen, "Updating")
 	}
 
-	localFiles, err := ioutil.ReadDir(screenDir)
+	localFiles, err := os.ReadDir(screenDir)
 	if err != nil {
 		return fmt.Errorf("error reading local custom text files: %w", err)
 	}
@@ -119,7 +118,7 @@ func importCustomTextLocale(filePath string, srvExists bool, keywordMapping map[
 	if err != nil {
 		return fmt.Errorf("unsupported file format for custom text: %w", err)
 	}
-	fileBytes, err := ioutil.ReadFile(filePath)
+	fileBytes, err := os.ReadFile(filePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for custom text: %w", err)
 	}
@@ -164,7 +163,7 @@ func updateLocale(requestBody []byte, format utils.Format) error {
 	return nil
 }
 
-func removeDeletedDeployedScreens(localScreenDirs []os.FileInfo, deployedTexts map[string]map[string]struct{}) {
+func removeDeletedDeployedScreens(localScreenDirs []os.DirEntry, deployedTexts map[string]map[string]struct{}) {
 
 	localScreenNames := make(map[string]struct{})
 	for _, dir := range localScreenDirs {
@@ -195,7 +194,7 @@ func removeDeletedDeployedScreens(localScreenDirs []os.FileInfo, deployedTexts m
 	}
 }
 
-func removeDeletedDeployedLocales(screen string, localFiles []os.FileInfo, deployedLocales map[string]struct{}) error {
+func removeDeletedDeployedLocales(screen string, localFiles []os.DirEntry, deployedLocales map[string]struct{}) error {
 
 	localLocales := make(map[string]struct{})
 	for _, file := range localFiles {

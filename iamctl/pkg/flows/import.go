@@ -21,7 +21,6 @@ package flows
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -41,7 +40,7 @@ func ImportAll(inputDirPath string) {
 		return
 	}
 
-	files, err := ioutil.ReadDir(importFilePath)
+	files, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.FLOWS, "", fmt.Sprintf("Error reading flows directory: %s", err))
 		utils.MarkResTypeFailure(utils.FLOWS)
@@ -82,7 +81,7 @@ func importFlow(name, id, importFilePath string) error {
 	if err != nil {
 		return fmt.Errorf("unsupported file format for flow: %w", err)
 	}
-	fileBytes, err := ioutil.ReadFile(importFilePath)
+	fileBytes, err := os.ReadFile(importFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file: %w", err)
 	}

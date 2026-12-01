@@ -20,7 +20,7 @@ package interactive
 
 import (
 	"fmt"
-	"io/ioutil"
+	"io"
 
 	"github.com/AlecAivazis/survey/v2"
 	"github.com/spf13/cobra"
@@ -128,7 +128,7 @@ var createClientApp = &cobra.Command{
 func installArtifacts() {
 
 	resp := callArtifactServiceApi(technology, application)
-	respBody, err := ioutil.ReadAll(resp.Body)
+	respBody, err := io.ReadAll(resp.Body)
 	status := resp.StatusCode
 	if err != nil {
 		fmt.Println("Error while reading the response body from artifact service")

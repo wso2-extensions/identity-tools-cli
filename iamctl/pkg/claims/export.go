@@ -20,7 +20,7 @@ package claims
 
 import (
 	"fmt"
-	"io/ioutil"
+	"io"
 	"mime"
 	"os"
 	"path/filepath"
@@ -106,7 +106,7 @@ func exportClaimDialect(dialectId, dialectUri, outputDirPath, format string) err
 	fileName := params["filename"]
 	exportedFileName := filepath.Join(outputDirPath, fileName)
 
-	body, err := ioutil.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return fmt.Errorf("error while reading the response body when exporting claim dialect: %s. %s", fileName, err)
 	}
@@ -117,7 +117,7 @@ func exportClaimDialect(dialectId, dialectUri, outputDirPath, format string) err
 		return fmt.Errorf("error while processing the exported content: %s", err)
 	}
 
-	err = ioutil.WriteFile(exportedFileName, modifiedFile, 0644)
+	err = os.WriteFile(exportedFileName, modifiedFile, 0644)
 	if err != nil {
 		return fmt.Errorf("error when writing the exported content to file: %w", err)
 	}
@@ -146,7 +146,7 @@ func exportClaimDialectWithCRUD(dialectId, dialectUri, outputDirPath, formatStri
 		return fmt.Errorf("error while serializing claim dialect: %w", err)
 	}
 
-	err = ioutil.WriteFile(exportedFileName, modifiedFile, 0644)
+	err = os.WriteFile(exportedFileName, modifiedFile, 0644)
 	if err != nil {
 		return fmt.Errorf("error when writing exported content to file: %w", err)
 	}

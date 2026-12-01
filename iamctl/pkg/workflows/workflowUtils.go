@@ -21,8 +21,8 @@ package workflows
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"net/http"
+	"os"
 	"path/filepath"
 
 	"github.com/wso2-extensions/identity-tools-cli/iamctl/pkg/utils"
@@ -308,7 +308,7 @@ func readLocalAssociationNames(importDirPath string) ([]string, error) {
 		return []string{}, nil
 	}
 
-	fileBytes, err := ioutil.ReadFile(matches[0])
+	fileBytes, err := os.ReadFile(matches[0])
 	if err != nil {
 		return nil, fmt.Errorf("error reading file: %w", err)
 	}
@@ -335,7 +335,7 @@ func writeWorkflowAssociationsList(outputDirPath string, formatString string) er
 		return fmt.Errorf("error serializing workflow associations list: %w", err)
 	}
 
-	if err := ioutil.WriteFile(exportedFileName, data, 0644); err != nil {
+	if err := os.WriteFile(exportedFileName, data, 0644); err != nil {
 		return fmt.Errorf("error writing workflow associations list: %w", err)
 	}
 	return nil

@@ -22,7 +22,7 @@ import (
 	"crypto/tls"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"log"
 	"net/http"
 	"net/url"
@@ -112,7 +112,7 @@ func sendOAuthRequest(userName string, password string) (string, string) {
 	}
 	defer resp.Body.Close()
 
-	body1, err := ioutil.ReadAll(resp.Body)
+	body1, err := io.ReadAll(resp.Body)
 	if err != nil {
 		log.Fatalln(err)
 	}

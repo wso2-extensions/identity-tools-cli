@@ -20,7 +20,6 @@ package notificationProviders
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -107,7 +106,7 @@ func exportProvider(resType utils.ResourceType, logName string, name string, out
 		return fmt.Errorf("error while serializing %s: %w", logName, err)
 	}
 
-	err = ioutil.WriteFile(exportedFileName, modifiedFile, 0644)
+	err = os.WriteFile(exportedFileName, modifiedFile, 0644)
 	if err != nil {
 		return fmt.Errorf("error when writing exported content to file: %w", err)
 	}

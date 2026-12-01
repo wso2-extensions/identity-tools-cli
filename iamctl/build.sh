@@ -127,7 +127,7 @@ fi
 
 # run the completion.go file to get the bash completion script
 # To do the string replace first build the script so that we have a consistent name
-go build -gcflags=-trimpath=$GOPATH -asmflags=-trimpath=$GOPATH
+go build -trimpath
 
 
 for platform in ${platforms}
@@ -161,7 +161,7 @@ do
     mkdir -p $iamctl_bin_dir
     destination="$iamctl_bin_dir/$output"
 
-    GOOS=$goos GOARCH=$goarch go build -gcflags=-trimpath=$GOPATH -asmflags=-trimpath=$GOPATH -o $destination $target
+    GOOS=$goos GOARCH=$goarch go build -trimpath -o $destination $target
 
     pwd=`pwd`
     cd $buildPath

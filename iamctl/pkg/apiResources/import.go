@@ -21,7 +21,7 @@ package apiResources
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"os"
 	"path/filepath"
 
@@ -47,7 +47,7 @@ func ImportAll(inputDirPath string) {
 		utils.MarkResTypeFailure(utils.API_RESOURCES)
 		return
 	}
-	files, err := ioutil.ReadDir(importFilePath)
+	files, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.API_RESOURCES, "", fmt.Sprintf("Error reading API resources directory: %s", err))
 		utils.MarkResTypeFailure(utils.API_RESOURCES)
@@ -96,7 +96,7 @@ func importApiResource(resourceId, resourceIdentifier, importFilePath string) er
 		return fmt.Errorf("unsupported file format for API resource: %w", err)
 	}
 
-	fileBytes, err := ioutil.ReadFile(importFilePath)
+	fileBytes, err := os.ReadFile(importFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for API resource: %w", err)
 	}
@@ -126,7 +126,7 @@ func createApiResource(resourceIdentifier string, requestBody []byte, format uti
 	}
 	defer resp.Body.Close()
 
-	body, err := ioutil.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return fmt.Errorf("error reading create API response: %w", err)
 	}
@@ -171,7 +171,7 @@ func updateApiResource(resourceId, resourceIdentifier string, requestBody []byte
 	return nil
 }
 
-func removeDeletedDeployedApiResources(localFiles []os.FileInfo, deployedResources []ApiResource) (remainingResources []ApiResource) {
+func removeDeletedDeployedApiResources(localFiles []os.DirEntry, deployedResources []ApiResource) (remainingResources []ApiResource) {
 
 	if len(deployedResources) == 0 {
 		return deployedResources

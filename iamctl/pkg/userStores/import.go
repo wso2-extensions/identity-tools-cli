@@ -20,7 +20,6 @@ package userstores
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -35,11 +34,11 @@ func ImportAll(inputDirPath string) {
 	if utils.IsResourceTypeExcluded(utils.USERSTORES) {
 		return
 	}
-	var files []os.FileInfo
+	var files []os.DirEntry
 	if _, err := os.Stat(importFilePath); os.IsNotExist(err) {
 		utils.PrintLog(utils.LogLevelInfo, utils.USERSTORES, "", "No user stores to import.")
 	} else {
-		files, err = ioutil.ReadDir(importFilePath)
+		files, err = os.ReadDir(importFilePath)
 		if err != nil {
 			utils.PrintLog(utils.LogLevelError, utils.USERSTORES, "", fmt.Sprintf("Error reading user stores directory: %s", err))
 			utils.MarkResTypeFailure(utils.USERSTORES)
@@ -81,7 +80,7 @@ func importUserStore(userStoreId, userStoreName, userStoreFilePath string, expor
 		utils.PrintLog(utils.LogLevelInfo, utils.USERSTORES, userStoreName, "System user store. Skipping import.")
 		return nil
 	}
-	fileBytes, err := ioutil.ReadFile(userStoreFilePath)
+	fileBytes, err := os.ReadFile(userStoreFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for user store: %s", err)
 	}
@@ -172,7 +171,7 @@ func updateUserStoreWithCRUD(userStoreId, userStoreName string, requestBody []by
 	return nil
 }
 
-func removeDeletedDeployedUserstores(localFiles []os.FileInfo) {
+func removeDeletedDeployedUserstores(localFiles []os.DirEntry) {
 
 	// Remove deployed user stores that do not exist locally.
 	deployedUserstores, err := getUserStoreList()

@@ -20,7 +20,6 @@ package notificationTemplates
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -48,7 +47,7 @@ func ImportAll(rt utils.ResourceType, inputDirPath string) {
 		utils.MarkResTypeFailure(rt)
 		return
 	}
-	localTypeDirs, err := ioutil.ReadDir(importFilePath)
+	localTypeDirs, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, rt, "", fmt.Sprintf("Error reading %s directory: %s", logName, err))
 		utils.MarkResTypeFailure(rt)
@@ -104,11 +103,11 @@ func importTemplateType(rt utils.ResourceType, localTypePath, displayName string
 	}
 
 	orgDir := filepath.Join(localTypePath, orgTemplatesDir)
-	var localFiles []os.FileInfo
+	var localFiles []os.DirEntry
 	if _, err := os.Stat(orgDir); os.IsNotExist(err) {
-		localFiles = []os.FileInfo{}
+		localFiles = []os.DirEntry{}
 	} else {
-		localFiles, err = ioutil.ReadDir(orgDir)
+		localFiles, err = os.ReadDir(orgDir)
 		if err != nil {
 			return fmt.Errorf("error reading local template files: %w", err)
 		}
@@ -157,7 +156,7 @@ func importTemplate(rt utils.ResourceType, typeId, locale, filePath string, keyw
 		return fmt.Errorf("unsupported file format: %w", err)
 	}
 
-	fileBytes, err := ioutil.ReadFile(filePath)
+	fileBytes, err := os.ReadFile(filePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file: %w", err)
 	}
@@ -202,7 +201,7 @@ func updateTemplate(rt utils.ResourceType, typeId, locale string, requestBody []
 	return nil
 }
 
-func removeDeletedDeployedTypes(rt utils.ResourceType, localDirs []os.FileInfo, deployedTypes []notificationTemplateType, exportedTypeNames []string, logName string) {
+func removeDeletedDeployedTypes(rt utils.ResourceType, localDirs []os.DirEntry, deployedTypes []notificationTemplateType, exportedTypeNames []string, logName string) {
 
 	if len(deployedTypes) == 0 {
 		return
@@ -247,7 +246,7 @@ func removeDeletedDeployedTypes(rt utils.ResourceType, localDirs []os.FileInfo, 
 	}
 }
 
-func removeDeletedDeployedTemplates(rt utils.ResourceType, typeId string, localFiles []os.FileInfo, deployedTemplates []notificationTemplate) error {
+func removeDeletedDeployedTemplates(rt utils.ResourceType, typeId string, localFiles []os.DirEntry, deployedTemplates []notificationTemplate) error {
 
 	if len(deployedTemplates) == 0 {
 		return nil

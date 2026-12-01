@@ -21,7 +21,6 @@ package utils
 import (
 	"errors"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -45,7 +44,7 @@ func ReplaceKeywords(fileContent string, keywordMapping map[string]interface{}) 
 
 func ProcessExportedData(exportedData interface{}, localFilePath string, format Format, keywordMapping map[string]interface{}, resourceType ResourceType) (interface{}, error) {
 
-	localFileContent, err := ioutil.ReadFile(localFilePath)
+	localFileContent, err := os.ReadFile(localFilePath)
 	if err != nil {
 		PrintLog(LogLevelInfo, UtilsResourceWrapper, "", fmt.Sprintf("Local file not found at %s. Creating new file.", localFilePath))
 		return exportedData, nil

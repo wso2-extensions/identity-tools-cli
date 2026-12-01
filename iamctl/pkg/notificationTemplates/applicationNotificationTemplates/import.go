@@ -20,7 +20,6 @@ package applicationNotificationTemplates
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -39,7 +38,7 @@ func ImportTemplateType(rt utils.ResourceType, typeId, localTypePath string, key
 		}
 		return nil
 	}
-	appDirEntries, err := ioutil.ReadDir(appsDir)
+	appDirEntries, err := os.ReadDir(appsDir)
 	if err != nil {
 		return fmt.Errorf("error reading application templates directory: %w", err)
 	}
@@ -78,7 +77,7 @@ func importTemplatesOfApp(rt utils.ResourceType, typeId, appId, appName, appsDir
 		return fmt.Errorf("error getting templates list: %w", err)
 	}
 	appLocalDir := filepath.Join(appsDir, appName)
-	localFiles, err := ioutil.ReadDir(appLocalDir)
+	localFiles, err := os.ReadDir(appLocalDir)
 	if err != nil {
 		return fmt.Errorf("error reading local template files: %w", err)
 	}
@@ -108,7 +107,7 @@ func importAppTemplate(rt utils.ResourceType, typeId, appId, locale, filePath st
 	if err != nil {
 		return fmt.Errorf("unsupported file format: %w", err)
 	}
-	fileBytes, err := ioutil.ReadFile(filePath)
+	fileBytes, err := os.ReadFile(filePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file: %w", err)
 	}
@@ -165,7 +164,7 @@ func removeDeployedTemplatesOfAllApps(rt utils.ResourceType, typeId string) erro
 		if err != nil {
 			return fmt.Errorf("error getting templates for application %s: %w", appName, err)
 		}
-		if err := removeDeletedDeployedAppTemplates(rt, typeId, appId, appName, []os.FileInfo{}, deployedTemplates); err != nil {
+		if err := removeDeletedDeployedAppTemplates(rt, typeId, appId, appName, []os.DirEntry{}, deployedTemplates); err != nil {
 			return fmt.Errorf("error removing templates for application %s: %w", appName, err)
 		}
 	}
@@ -182,14 +181,14 @@ func removeDeployedTemplatesOfDeletedApps(rt utils.ResourceType, typeId string, 
 		if err != nil {
 			return fmt.Errorf("error getting templates for application %s: %w", appName, err)
 		}
-		if err := removeDeletedDeployedAppTemplates(rt, typeId, appId, appName, []os.FileInfo{}, deployedTemplates); err != nil {
+		if err := removeDeletedDeployedAppTemplates(rt, typeId, appId, appName, []os.DirEntry{}, deployedTemplates); err != nil {
 			return fmt.Errorf("error removing templates for application %s: %w", appName, err)
 		}
 	}
 	return nil
 }
 
-func removeDeletedDeployedAppTemplates(rt utils.ResourceType, typeId, appId, appName string, localFiles []os.FileInfo, deployedTemplates []appTemplate) error {
+func removeDeletedDeployedAppTemplates(rt utils.ResourceType, typeId, appId, appName string, localFiles []os.DirEntry, deployedTemplates []appTemplate) error {
 
 	if len(deployedTemplates) == 0 {
 		return nil
