@@ -23,7 +23,7 @@ import (
 	"crypto/tls"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"log"
 	"net/http"
 	"net/url"
@@ -162,7 +162,7 @@ func getList() {
 		fmt.Println("Bad Request")
 	} else if status == 200 {
 		fmt.Println("Successfully Got the service provider List at " + resp.Header.Get("Date"))
-		body, err := ioutil.ReadAll(resp.Body)
+		body, err := io.ReadAll(resp.Body)
 		if err != nil {
 			log.Fatalln(err)
 		}

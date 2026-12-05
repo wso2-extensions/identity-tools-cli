@@ -20,7 +20,6 @@ package workflows
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -47,7 +46,7 @@ func ImportAll(inputDirPath string) {
 		utils.MarkResTypeFailure(utils.WORKFLOWS)
 		return
 	}
-	files, err := ioutil.ReadDir(importFilePath)
+	files, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.WORKFLOWS, "", fmt.Sprintf("Error reading workflows directory: %s", err))
 		utils.MarkResTypeFailure(utils.WORKFLOWS)
@@ -109,7 +108,7 @@ func importWorkflow(workflowName string, workflowId string, importFilePath strin
 	if err != nil {
 		return fmt.Errorf("unsupported file format for workflow: %w", err)
 	}
-	fileBytes, err := ioutil.ReadFile(importFilePath)
+	fileBytes, err := os.ReadFile(importFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for workflow: %w", err)
 	}
@@ -236,7 +235,7 @@ func updateAssociation(associationId string, requestBody []byte, associationName
 	return nil
 }
 
-func removeDeletedDeployedWorkflows(localFiles []os.FileInfo, deployedWorkflows []workflow) {
+func removeDeletedDeployedWorkflows(localFiles []os.DirEntry, deployedWorkflows []workflow) {
 
 	if len(deployedWorkflows) == 0 {
 		return

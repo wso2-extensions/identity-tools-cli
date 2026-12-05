@@ -21,7 +21,7 @@ package apiResources
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"os"
 	"path/filepath"
 	"strconv"
 
@@ -162,7 +162,7 @@ func readLocalScopesMap(importDirPath string) (map[string]string, error) {
 		return nil, fmt.Errorf("ApiResourceScopes file not found")
 	}
 
-	fileBytes, err := ioutil.ReadFile(matches[0])
+	fileBytes, err := os.ReadFile(matches[0])
 	if err != nil {
 		return nil, fmt.Errorf("error reading file: %w", err)
 	}
@@ -187,7 +187,7 @@ func writeScopesMap(outputDirPath string, scopeMap map[string]string, formatStri
 	if err != nil {
 		return fmt.Errorf("error serializing scope name map: %w", err)
 	}
-	if err := ioutil.WriteFile(exportedFileName, data, 0644); err != nil {
+	if err := os.WriteFile(exportedFileName, data, 0644); err != nil {
 		return fmt.Errorf("error writing scope name map: %w", err)
 	}
 	return nil

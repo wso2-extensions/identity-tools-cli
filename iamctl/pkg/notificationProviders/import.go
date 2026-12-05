@@ -20,7 +20,6 @@ package notificationProviders
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -52,7 +51,7 @@ func importAll(resType utils.ResourceType, inputDirPath string) {
 		utils.MarkResTypeFailure(resType)
 		return
 	}
-	files, err := ioutil.ReadDir(importFilePath)
+	files, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, resType, "", fmt.Sprintf("Error reading %s directory: %s", logName, err))
 		utils.MarkResTypeFailure(resType)
@@ -86,7 +85,7 @@ func importProvider(resType utils.ResourceType, logName string, name string, exi
 		return fmt.Errorf("unsupported file format for %s: %w", logName, err)
 	}
 
-	fileBytes, err := ioutil.ReadFile(importFilePath)
+	fileBytes, err := os.ReadFile(importFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for %s: %w", logName, err)
 	}
@@ -140,7 +139,7 @@ func updateProvider(resType utils.ResourceType, name string, requestBody []byte,
 	return nil
 }
 
-func removeDeletedDeployedProviders(resType utils.ResourceType, localFiles []os.FileInfo, deployedProviders []notificationProvider, logName string) {
+func removeDeletedDeployedProviders(resType utils.ResourceType, localFiles []os.DirEntry, deployedProviders []notificationProvider, logName string) {
 
 	if len(deployedProviders) == 0 {
 		return

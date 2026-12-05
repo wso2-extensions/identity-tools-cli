@@ -21,7 +21,6 @@ package utils
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"log"
 	"os"
 )
@@ -89,7 +88,7 @@ func CreateFile() {
 		if err != nil {
 			log.Fatalln(err)
 		}
-		err = ioutil.WriteFile(Path, encodeJson, 0644)
+		err = os.WriteFile(Path, encodeJson, 0644)
 		if err != nil {
 			log.Fatalln(err)
 		}
@@ -102,7 +101,7 @@ func WriteFiles(server string, token string, refreshToken string) {
 	var data MyJSON
 	var msg = new(ServerDetails)
 
-	file, err := ioutil.ReadFile(Path)
+	file, err := os.ReadFile(Path)
 	if err != nil {
 		log.Fatalln(err)
 	}
@@ -133,7 +132,7 @@ func WriteFiles(server string, token string, refreshToken string) {
 	if err != nil {
 		log.Fatalln(err)
 	}
-	err = ioutil.WriteFile(Path, jsonData, 0644)
+	err = os.WriteFile(Path, jsonData, 0644)
 	if err != nil {
 		log.Fatalln(err)
 	} else {
@@ -147,7 +146,7 @@ func ReadFile() string {
 	var a ServerDetails
 	var data MyJSON
 
-	file, err := ioutil.ReadFile(Path)
+	file, err := os.ReadFile(Path)
 	if err != nil {
 		log.Fatalln(err)
 	}
@@ -185,7 +184,7 @@ func CreateSampleSPFile() {
 		if err != nil {
 			log.Fatalln(err)
 		}
-		err = ioutil.WriteFile(PathSampleSPDetails, encodeJson, 0644)
+		err = os.WriteFile(PathSampleSPDetails, encodeJson, 0644)
 		if err != nil {
 			log.Fatalln(err)
 		}
@@ -196,7 +195,7 @@ func ReadSPConfig() (string, string, string, string) {
 
 	var data SampleSP
 
-	file, _ := ioutil.ReadFile(PathSampleSPDetails)
+	file, _ := os.ReadFile(PathSampleSPDetails)
 	err := json.Unmarshal(file, &data)
 	if err != nil {
 		log.Fatalln(err)

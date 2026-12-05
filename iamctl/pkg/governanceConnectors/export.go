@@ -20,7 +20,6 @@ package governanceConnectors
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -133,7 +132,7 @@ func exportConnector(connectorId, connectorName, categoryId, categoryDir string,
 		return fmt.Errorf("error while serializing connector: %w", err)
 	}
 
-	err = ioutil.WriteFile(exportedFileName, modifiedFile, 0644)
+	err = os.WriteFile(exportedFileName, modifiedFile, 0644)
 	if err != nil {
 		return fmt.Errorf("error writing exported content to file: %w", err)
 	}

@@ -21,7 +21,7 @@ package organizations
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
 
 	"github.com/wso2-extensions/identity-tools-cli/iamctl/pkg/utils"
@@ -103,7 +103,7 @@ func getOrganizationList() ([]organization, error) {
 			return nil, fmt.Errorf("unexpected error when retrieving organization list page: %s", resp.Status)
 		}
 
-		nextBody, err := ioutil.ReadAll(resp.Body)
+		nextBody, err := io.ReadAll(resp.Body)
 		resp.Body.Close()
 		if err != nil {
 			return nil, fmt.Errorf("error reading page of organization list: %w", err)

@@ -23,7 +23,6 @@ import (
 	"crypto/tls"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"net/http"
 	"os"
 	"strings"
@@ -83,7 +82,7 @@ func readServerDetails() utils.ServerDetails {
 
 	var serverConfig utils.ServerDetails
 	var data utils.MyJSON
-	file, err := ioutil.ReadFile(utils.Path)
+	file, err := os.ReadFile(utils.Path)
 	if err != nil {
 		fmt.Println("Error while reading the server configurations")
 	}

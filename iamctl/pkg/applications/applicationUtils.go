@@ -220,7 +220,7 @@ func isOauthSecretGiven(modifiedFileData string, format utils.Format) (bool, err
 
 	config, err := unmarshalAuthConfig([]byte(modifiedFileData), format)
 	if err != nil {
-		return false, fmt.Errorf(err.Error())
+		return false, err
 	}
 
 	for _, requestConfig := range config.InboundAuthenticationConfig.InboundAuthenticationRequestConfigs {

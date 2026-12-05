@@ -20,7 +20,6 @@ package scriptLibraries
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -47,7 +46,7 @@ func ImportAll(inputDirPath string) {
 		return
 	}
 
-	files, err := ioutil.ReadDir(importFilePath)
+	files, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.SCRIPT_LIBRARIES, "", fmt.Sprintf("Error reading script libraries directory: %s", err))
 		utils.MarkResTypeFailure(utils.SCRIPT_LIBRARIES)
@@ -80,7 +79,7 @@ func importScriptLibrary(libraryName string, libraryExists bool, importFilePath 
 		return fmt.Errorf("unsupported file format for script library: %w", err)
 	}
 
-	fileBytes, err := ioutil.ReadFile(importFilePath)
+	fileBytes, err := os.ReadFile(importFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for script library: %w", err)
 	}
@@ -134,7 +133,7 @@ func updateScriptLibrary(name string, data []byte, format utils.Format) error {
 	return nil
 }
 
-func removeDeletedDeployedScriptLibraries(localFiles []os.FileInfo, deployedLibraries []scriptLibrary) {
+func removeDeletedDeployedScriptLibraries(localFiles []os.DirEntry, deployedLibraries []scriptLibrary) {
 
 	if len(deployedLibraries) == 0 {
 		return

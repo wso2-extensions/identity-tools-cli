@@ -21,7 +21,7 @@ package organizations
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"os"
 	"path/filepath"
 
@@ -47,7 +47,7 @@ func ImportAll(inputDirPath string) {
 		utils.MarkResTypeFailure(utils.ORGANIZATIONS)
 		return
 	}
-	files, err := ioutil.ReadDir(importFilePath)
+	files, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.ORGANIZATIONS, "", fmt.Sprintf("Error reading local organization files: %s", err))
 		utils.MarkResTypeFailure(utils.ORGANIZATIONS)
@@ -87,7 +87,7 @@ func importOrganization(resourceName, orgId, importFilePath string) error {
 		return fmt.Errorf("unsupported file format for organization: %w", err)
 	}
 
-	fileBytes, err := ioutil.ReadFile(importFilePath)
+	fileBytes, err := os.ReadFile(importFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for organization: %w", err)
 	}
@@ -115,7 +115,7 @@ func createOrganization(requestBody []byte, format utils.Format, resourceName st
 		return fmt.Errorf("error when creating organization: %w", err)
 	}
 
-	respBody, err := ioutil.ReadAll(resp.Body)
+	respBody, err := io.ReadAll(resp.Body)
 	resp.Body.Close()
 	if err != nil {
 		return fmt.Errorf("error reading create response: %w", err)
@@ -155,7 +155,7 @@ func updateOrganization(orgId string, requestBody []byte, format utils.Format, r
 	return nil
 }
 
-func removeDeletedDeployedOrganizations(localFiles []os.FileInfo, deployedOrgs []organization) {
+func removeDeletedDeployedOrganizations(localFiles []os.DirEntry, deployedOrgs []organization) {
 
 	if len(deployedOrgs) == 0 {
 		return

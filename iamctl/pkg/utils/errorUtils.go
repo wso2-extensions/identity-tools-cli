@@ -21,7 +21,7 @@ package utils
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"net/http"
 	"strings"
 )
@@ -43,7 +43,7 @@ type FailedOperation struct {
 
 func handleClaimImportErrorResponse(resp *http.Response) error {
 
-	responseBody, err := ioutil.ReadAll(resp.Body)
+	responseBody, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return fmt.Errorf("failed to read error response body: %s", err.Error())
 	}

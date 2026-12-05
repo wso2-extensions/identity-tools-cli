@@ -20,7 +20,6 @@ package roles
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -48,7 +47,7 @@ func ImportAll(inputDirPath string) {
 		return
 	}
 
-	files, err := ioutil.ReadDir(importFilePath)
+	files, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.ROLES, "", fmt.Sprintf("Error reading roles directory: %s", err))
 		utils.MarkResTypeFailure(utils.ROLES)
@@ -90,7 +89,7 @@ func importRole(displayName string, roleId string, importFilePath string) error 
 		return fmt.Errorf("unsupported file format for role: %w", err)
 	}
 
-	fileBytes, err := ioutil.ReadFile(importFilePath)
+	fileBytes, err := os.ReadFile(importFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for role: %w", err)
 	}
@@ -165,7 +164,7 @@ func updateRole(roleId string, requestBody []byte, format utils.Format, displayN
 	return nil
 }
 
-func removeDeletedDeployedRoles(localFiles []os.FileInfo, deployedRoles []role) {
+func removeDeletedDeployedRoles(localFiles []os.DirEntry, deployedRoles []role) {
 
 	if len(deployedRoles) == 0 {
 		return

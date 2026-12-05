@@ -21,7 +21,7 @@ package actions
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"os"
 	"path/filepath"
 
@@ -47,7 +47,7 @@ func ImportAll(inputDirPath string) {
 		utils.MarkResTypeFailure(utils.ACTIONS)
 		return
 	}
-	typeFolders, err := ioutil.ReadDir(importFilePath)
+	typeFolders, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.ACTIONS, "", fmt.Sprintf("Error reading action type directories: %s", err))
 		utils.MarkResTypeFailure(utils.ACTIONS)
@@ -82,7 +82,7 @@ func importActionType(importFilePath, typeName string) error {
 	if err != nil {
 		return fmt.Errorf("error retrieving deployed action list: %w", err)
 	}
-	localFiles, err := ioutil.ReadDir(typeDir)
+	localFiles, err := os.ReadDir(typeDir)
 	if err != nil {
 		return fmt.Errorf("error reading action type directory: %w", err)
 	}
@@ -113,7 +113,7 @@ func importAction(typeName, actionId, actionName, filePath string) error {
 	if err != nil {
 		return fmt.Errorf("unsupported file format: %w", err)
 	}
-	fileBytes, err := ioutil.ReadFile(filePath)
+	fileBytes, err := os.ReadFile(filePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file: %w", err)
 	}
@@ -157,7 +157,7 @@ func createAction(typeName, actionName, status string, actionMap map[string]inte
 	}
 	defer resp.Body.Close()
 
-	respBody, err := ioutil.ReadAll(resp.Body)
+	respBody, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return fmt.Errorf("error reading create response: %w", err)
 	}
@@ -202,7 +202,7 @@ func updateAction(typeName, actionId, actionName, status string, actionMap map[s
 	return nil
 }
 
-func removeDeletedDeployedActionTypes(localDirs []os.FileInfo, deployedTypes []actionType) {
+func removeDeletedDeployedActionTypes(localDirs []os.DirEntry, deployedTypes []actionType) {
 
 	localDirNames := make(map[string]struct{})
 	for _, dir := range localDirs {
@@ -231,7 +231,7 @@ func removeDeletedDeployedActionTypes(localDirs []os.FileInfo, deployedTypes []a
 	}
 }
 
-func removeDeletedDeployedActions(typeName string, localFiles []os.FileInfo, deployed []action) error {
+func removeDeletedDeployedActions(typeName string, localFiles []os.DirEntry, deployed []action) error {
 
 	if len(deployed) == 0 {
 		return nil

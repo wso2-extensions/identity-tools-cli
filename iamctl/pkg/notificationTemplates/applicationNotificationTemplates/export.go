@@ -20,7 +20,6 @@ package applicationNotificationTemplates
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -109,7 +108,7 @@ func exportAppTemplate(rt utils.ResourceType, typeId, appId, locale, appDir stri
 	if err != nil {
 		return fmt.Errorf("error while serializing template: %w", err)
 	}
-	if err = ioutil.WriteFile(exportedFileName, modifiedFile, 0644); err != nil {
+	if err = os.WriteFile(exportedFileName, modifiedFile, 0644); err != nil {
 		return fmt.Errorf("error when writing exported content to file: %w", err)
 	}
 

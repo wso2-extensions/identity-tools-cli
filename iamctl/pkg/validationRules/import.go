@@ -20,7 +20,6 @@ package validationRules
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -56,7 +55,7 @@ func importValidationRules(filePath string) error {
 	if err != nil {
 		return fmt.Errorf("unsupported format for validation rules file: %w", err)
 	}
-	fileBytes, err := ioutil.ReadFile(filePath)
+	fileBytes, err := os.ReadFile(filePath)
 	if err != nil {
 		return fmt.Errorf("error reading validation rules file: %w", err)
 	}

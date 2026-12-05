@@ -20,7 +20,6 @@ package actions
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -138,7 +137,7 @@ func exportAction(typeId, actionId, actionName, outputDir, formatStr string) err
 		return fmt.Errorf("error serializing action: %w", err)
 	}
 
-	if err := ioutil.WriteFile(exportedFileName, modifiedFile, 0644); err != nil {
+	if err := os.WriteFile(exportedFileName, modifiedFile, 0644); err != nil {
 		return fmt.Errorf("error writing exported content to file: %w", err)
 	}
 
