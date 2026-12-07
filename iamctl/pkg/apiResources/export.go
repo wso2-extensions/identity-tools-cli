@@ -20,7 +20,6 @@ package apiResources
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -110,7 +109,7 @@ func exportApiResource(resourceId string, resourceIdentifier string, outputDirPa
 		return fmt.Errorf("error while serializing API resource: %w", err)
 	}
 
-	if err := ioutil.WriteFile(exportedFileName, modifiedFile, 0644); err != nil {
+	if err := os.WriteFile(exportedFileName, modifiedFile, 0644); err != nil {
 		return fmt.Errorf("error when writing exported content to file: %w", err)
 	}
 

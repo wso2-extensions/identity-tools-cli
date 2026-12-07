@@ -21,7 +21,7 @@ package identityproviders
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
+	"io"
 	"mime"
 	"os"
 	"path/filepath"
@@ -121,7 +121,7 @@ func exportIdp(idpId string, outputDirPath string, format string, excludeSecrets
 	exportedFileName := filepath.Join(outputDirPath, fileName)
 	fileInfo := utils.GetFileInfo(exportedFileName)
 
-	body, err := ioutil.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return fmt.Errorf("error while reading the response body when exporting IDP: %s. %s", fileName, err)
 	}
@@ -134,7 +134,7 @@ func exportIdp(idpId string, outputDirPath string, format string, excludeSecrets
 	}
 	modifiedFile = processIdpGroupFields(modifiedFile)
 
-	err = ioutil.WriteFile(exportedFileName, modifiedFile, 0644)
+	err = os.WriteFile(exportedFileName, modifiedFile, 0644)
 	if err != nil {
 		return fmt.Errorf("error when writing the exported content to file: %w", err)
 	}
@@ -170,7 +170,7 @@ func exportIdpWithCRUD(idpId, idpName, outputDirPath, formatString string, exclu
 		return fmt.Errorf("error while serializing IDP: %w", err)
 	}
 
-	err = ioutil.WriteFile(exportedFileName, modifiedFile, 0644)
+	err = os.WriteFile(exportedFileName, modifiedFile, 0644)
 	if err != nil {
 		return fmt.Errorf("error when writing exported content to file: %w", err)
 	}

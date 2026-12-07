@@ -20,7 +20,6 @@ package emailTemplates
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -58,7 +57,7 @@ func ImportAllLegacyApi(inputDirPath string) {
 		return
 	}
 
-	localTypeDirs, err := ioutil.ReadDir(importFilePath)
+	localTypeDirs, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.EMAIL_TEMPLATES, "", fmt.Sprintf("Error reading email templates directory: %s", err))
 		utils.MarkResTypeFailure(utils.EMAIL_TEMPLATES)
@@ -106,7 +105,7 @@ func importEmailTemplateType(localTypePath, displayName string, deployedTypes []
 		return fmt.Errorf("error getting deployed templates: %w", err)
 	}
 
-	localFiles, err := ioutil.ReadDir(localTypePath)
+	localFiles, err := os.ReadDir(localTypePath)
 	if err != nil {
 		return fmt.Errorf("error reading local template files: %w", err)
 	}
@@ -150,7 +149,7 @@ func importEmailTemplate(typeId, templateId, filePath string, keywordMapping map
 		return fmt.Errorf("unsupported file format for email template: %w", err)
 	}
 
-	fileBytes, err := ioutil.ReadFile(filePath)
+	fileBytes, err := os.ReadFile(filePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for email template: %w", err)
 	}
@@ -195,7 +194,7 @@ func updateTemplate(typeId, templateId string, requestBody []byte, format utils.
 	return nil
 }
 
-func removeDeletedDeployedTypes(localDirs []os.FileInfo, deployedTypes []emailTemplateType) {
+func removeDeletedDeployedTypes(localDirs []os.DirEntry, deployedTypes []emailTemplateType) {
 
 	if len(deployedTypes) == 0 {
 		return
@@ -226,7 +225,7 @@ func removeDeletedDeployedTypes(localDirs []os.FileInfo, deployedTypes []emailTe
 	}
 }
 
-func removeDeletedDeployedTemplates(typeId string, localFiles []os.FileInfo, deployedTemplates []emailTemplate) error {
+func removeDeletedDeployedTemplates(typeId string, localFiles []os.DirEntry, deployedTemplates []emailTemplate) error {
 
 	if len(deployedTemplates) == 0 {
 		return nil

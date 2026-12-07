@@ -21,9 +21,9 @@ package interactive
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"log"
 	"net/url"
+	"os"
 
 	"github.com/AlecAivazis/survey/v2"
 	"github.com/mbndr/figlet4go"
@@ -108,7 +108,7 @@ func setSampleSP() {
 func writeSampleAPPFile(server string, clientID string, clientSecret string, tenant string) {
 
 	var data utils.SampleSP
-	file, _ := ioutil.ReadFile(utils.PathSampleSPDetails)
+	file, _ := os.ReadFile(utils.PathSampleSPDetails)
 
 	err := json.Unmarshal(file, &data)
 	if err != nil {
@@ -125,6 +125,6 @@ func writeSampleAPPFile(server string, clientID string, clientSecret string, ten
 		log.Println(err)
 	}
 
-	_ = ioutil.WriteFile(utils.PathSampleSPDetails, jsonData, 0644)
+	_ = os.WriteFile(utils.PathSampleSPDetails, jsonData, 0644)
 	fmt.Println("successfully set service provider  Client_key: " + clientID + " Client_Secret: ****************************  Tenant Domain " + tenant + " in " + server)
 }

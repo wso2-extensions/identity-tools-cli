@@ -24,7 +24,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"io/ioutil"
 	"mime"
 	"mime/multipart"
 	"net/http"
@@ -89,7 +88,7 @@ func PrepareMultipartFormBody(data []byte, format Format, resourceType ResourceT
 
 func ParseResponseBody(resp *http.Response, target ...interface{}) (interface{}, error) {
 
-	body, err := ioutil.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return nil, fmt.Errorf("error reading response body: %w", err)
 	}
@@ -161,7 +160,7 @@ func SendExportRequest(resourceId, fileType string, resourceType ResourceType, e
 	}
 
 	PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("%s %s", req.Method, req.URL.String()))
-	debugBody, _ := ioutil.ReadAll(resp.Body)
+	debugBody, _ := io.ReadAll(resp.Body)
 	PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("Response [%d]: %s", statusCode, string(debugBody)))
 	if error, ok := ErrorCodes[statusCode]; ok {
 		return resp, fmt.Errorf("error while exporting resource: %s", error)
@@ -234,7 +233,7 @@ func SendImportRequest(importFilePath, fileData string, resourceType ResourceTyp
 	if statusCode == 201 {
 		return resp, nil
 	}
-	debugBody, _ := ioutil.ReadAll(resp.Body)
+	debugBody, _ := io.ReadAll(resp.Body)
 	resp.Body.Close()
 	PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("%s %s", request.Method, request.URL.String()))
 	if TOOL_CONFIGS.Logs.LogRequestPayloads {
@@ -316,7 +315,7 @@ func SendUpdateRequest(resourceId, importFilePath, fileData string, resourceType
 	} else if statusCode == 400 && resourceType == CLAIMS {
 		return handleClaimImportErrorResponse(resp)
 	}
-	debugBody, _ := ioutil.ReadAll(resp.Body)
+	debugBody, _ := io.ReadAll(resp.Body)
 	resp.Body.Close()
 	PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("%s %s", request.Method, request.URL.String()))
 	if TOOL_CONFIGS.Logs.LogRequestPayloads {
@@ -362,7 +361,7 @@ func SendDeleteRequest(resourceId string, resourceType ResourceType, opts ...Sen
 	if statusCode == 204 {
 		return nil
 	}
-	debugBody, _ := ioutil.ReadAll(resp.Body)
+	debugBody, _ := io.ReadAll(resp.Body)
 	resp.Body.Close()
 	PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("%s %s", request.Method, request.URL.String()))
 	PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("Response [%d]: %s", statusCode, string(debugBody)))
@@ -443,7 +442,7 @@ func SendGetRequest(resourceType ResourceType, resourceId string, opts ...SendOp
 
 	if resp.StatusCode != http.StatusOK {
 		if !(request.Method == "GET" && resp.StatusCode == 404) {
-			debugBody, _ := ioutil.ReadAll(resp.Body)
+			debugBody, _ := io.ReadAll(resp.Body)
 			PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("%s %s", request.Method, request.URL.String()))
 			PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("Response [%d]: %s", resp.StatusCode, string(debugBody)))
 		}
@@ -453,7 +452,7 @@ func SendGetRequest(resourceType ResourceType, resourceId string, opts ...SendOp
 		return nil, fmt.Errorf("unexpected error when sending GET request: %s", resp.Status)
 	}
 
-	body, err := ioutil.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return nil, fmt.Errorf("error reading response body: %w", err)
 	}
@@ -488,7 +487,7 @@ func SendPostRequest(resourceType ResourceType, requestBody []byte, opts ...Send
 	}
 
 	if resp.StatusCode != http.StatusCreated && resp.StatusCode != http.StatusOK {
-		debugBody, _ := ioutil.ReadAll(resp.Body)
+		debugBody, _ := io.ReadAll(resp.Body)
 		resp.Body.Close()
 		PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("%s %s", request.Method, request.URL.String()))
 		if TOOL_CONFIGS.Logs.LogRequestPayloads {
@@ -531,7 +530,7 @@ func SendPutRequest(resourceType ResourceType, resourceId string, requestBody []
 	}
 
 	if resp.StatusCode != http.StatusOK && resp.StatusCode != http.StatusNoContent {
-		debugBody, _ := ioutil.ReadAll(resp.Body)
+		debugBody, _ := io.ReadAll(resp.Body)
 		resp.Body.Close()
 		PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("%s %s", request.Method, request.URL.String()))
 		if TOOL_CONFIGS.Logs.LogRequestPayloads {
@@ -572,7 +571,7 @@ func SendPatchRequest(resourceType ResourceType, resourceId string, requestBody 
 	}
 
 	if resp.StatusCode != http.StatusOK {
-		debugBody, _ := ioutil.ReadAll(resp.Body)
+		debugBody, _ := io.ReadAll(resp.Body)
 		resp.Body.Close()
 		PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("%s %s", request.Method, request.URL.String()))
 		if TOOL_CONFIGS.Logs.LogRequestPayloads {
@@ -621,7 +620,7 @@ func SendGetListRequest(resourceType ResourceType, opts ...SendOption) ([]byte, 
 	defer resp.Body.Close()
 
 	if resp.StatusCode != http.StatusOK {
-		debugBody, _ := ioutil.ReadAll(resp.Body)
+		debugBody, _ := io.ReadAll(resp.Body)
 		PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("%s %s", req.Method, req.URL.String()))
 		PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("Response [%d]: %s", resp.StatusCode, string(debugBody)))
 		if errMsg, ok := ErrorCodes[resp.StatusCode]; ok {
@@ -630,7 +629,7 @@ func SendGetListRequest(resourceType ResourceType, opts ...SendOption) ([]byte, 
 		return nil, fmt.Errorf("unexpected error when sending GET list request: %d", resp.StatusCode)
 	}
 
-	body, err := ioutil.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return nil, fmt.Errorf("error reading response body: %w", err)
 	}
@@ -741,9 +740,9 @@ func SendCustomRequest(method, reqURL string, body []byte, contentType string) (
 	}
 
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		debugBody, _ := ioutil.ReadAll(resp.Body)
+		debugBody, _ := io.ReadAll(resp.Body)
 		resp.Body.Close()
-		resp.Body = ioutil.NopCloser(bytes.NewReader(debugBody))
+		resp.Body = io.NopCloser(bytes.NewReader(debugBody))
 		PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("%s %s", req.Method, req.URL.String()))
 		if TOOL_CONFIGS.Logs.LogRequestPayloads {
 			PrintLog(LogLevelDebug, UtilsResourceWrapper, "", fmt.Sprintf("Request body: %s", string(body)))

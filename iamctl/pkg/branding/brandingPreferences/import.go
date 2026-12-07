@@ -20,7 +20,6 @@ package brandingPreferences
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -71,7 +70,7 @@ func importBrandingPreferences(filePath string, exists bool) error {
 	if err != nil {
 		return fmt.Errorf("unsupported file format for branding preferences: %w", err)
 	}
-	fileBytes, err := ioutil.ReadFile(filePath)
+	fileBytes, err := os.ReadFile(filePath)
 	if err != nil {
 		return fmt.Errorf("error when reading branding preferences file: %w", err)
 	}

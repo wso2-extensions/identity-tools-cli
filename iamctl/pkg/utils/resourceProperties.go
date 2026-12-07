@@ -20,7 +20,6 @@ package utils
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 	"strings"
@@ -150,7 +149,7 @@ func RemoveDeletedLocalDirectories(parentDir string, deployedDirNames []string) 
 		deployedNames[name] = struct{}{}
 	}
 
-	localEntries, err := ioutil.ReadDir(parentDir)
+	localEntries, err := os.ReadDir(parentDir)
 	if err != nil {
 		PrintLog(LogLevelError, UtilsResourceWrapper, "", fmt.Sprintf("Error loading directory: %s", err))
 		return
@@ -174,7 +173,7 @@ func RemoveDeletedLocalDirectories(parentDir string, deployedDirNames []string) 
 func RemoveDeletedLocalResources(filePath string, deployedResourceNames []string) {
 
 	// Remove local files of resources that do not exist in the remote during export.
-	files, err := ioutil.ReadDir(filePath)
+	files, err := os.ReadDir(filePath)
 	if err != nil {
 		PrintLog(LogLevelError, UtilsResourceWrapper, "", fmt.Sprintf("Error loading local files: %s", err))
 		return

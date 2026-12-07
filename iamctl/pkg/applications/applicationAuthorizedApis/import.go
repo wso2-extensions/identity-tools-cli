@@ -20,7 +20,7 @@ package applicationAuthorizedApis
 
 import (
 	"fmt"
-	"io/ioutil"
+	"os"
 	"path/filepath"
 
 	"github.com/wso2-extensions/identity-tools-cli/iamctl/pkg/utils"
@@ -36,7 +36,7 @@ func ImportAPIs(appId, appName, appsImportDirPath string) error {
 	if err != nil {
 		return err
 	}
-	fileBytes, err := ioutil.ReadFile(filePath)
+	fileBytes, err := os.ReadFile(filePath)
 	if err != nil {
 		return fmt.Errorf("error reading authorized APIs file: %w", err)
 	}

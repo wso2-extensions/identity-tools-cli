@@ -21,7 +21,6 @@ package identityproviders
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path"
 	"path/filepath"
@@ -50,7 +49,7 @@ func ImportAll(inputDirPath string) {
 		return
 	}
 
-	files, err := ioutil.ReadDir(importFilePath)
+	files, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.IDENTITY_PROVIDERS, "", fmt.Sprintf("Error reading identity providers directory: %s", err))
 		utils.MarkResTypeFailure(utils.IDENTITY_PROVIDERS)
@@ -87,7 +86,7 @@ func ImportAll(inputDirPath string) {
 
 func importIdp(idpId string, idpName string, importFilePath string, exportAPIExists bool) error {
 
-	fileBytes, err := ioutil.ReadFile(importFilePath)
+	fileBytes, err := os.ReadFile(importFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for identity provider: %s", err)
 	}
@@ -346,7 +345,7 @@ func RemoveDeletedDeployedIdps(inputDirPath string) {
 		return
 	}
 
-	localFiles, err := ioutil.ReadDir(importFilePath)
+	localFiles, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.IDENTITY_PROVIDERS, "", fmt.Sprintf("Error reading local identity provider files: %s", err))
 		return

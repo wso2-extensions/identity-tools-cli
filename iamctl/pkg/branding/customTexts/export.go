@@ -20,7 +20,6 @@ package customTexts
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -130,7 +129,7 @@ func exportCustomTextLocale(data interface{}, screenDir, locale string, format u
 	if err != nil {
 		return fmt.Errorf("error while serializing exported content: %w", err)
 	}
-	if err := ioutil.WriteFile(exportedFileName, modifiedFile, 0644); err != nil {
+	if err := os.WriteFile(exportedFileName, modifiedFile, 0644); err != nil {
 		return fmt.Errorf("error when writing exported content to file: %w", err)
 	}
 	return nil

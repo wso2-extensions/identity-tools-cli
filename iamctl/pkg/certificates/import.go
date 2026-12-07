@@ -20,7 +20,6 @@ package certificates
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -41,7 +40,7 @@ func ImportAll(inputDirPath string) {
 	}
 
 	importFilePath := filepath.Join(inputDirPath, utils.CERTIFICATES.String())
-	var files []os.FileInfo
+	var files []os.DirEntry
 	if _, err := os.Stat(importFilePath); os.IsNotExist(err) {
 		utils.PrintLog(utils.LogLevelInfo, utils.CERTIFICATES, "", "No certificates to import.")
 		return
@@ -54,7 +53,7 @@ func ImportAll(inputDirPath string) {
 		return
 	}
 
-	files, err = ioutil.ReadDir(importFilePath)
+	files, err = os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.CERTIFICATES, "", fmt.Sprintf("Error reading certificates directory: %s", err))
 		utils.MarkResTypeFailure(utils.CERTIFICATES)
@@ -87,7 +86,7 @@ func importCertificate(alias string, certExists bool, importFilePath string) err
 		return fmt.Errorf("unsupported file format for certificate: %w", err)
 	}
 
-	fileBytes, err := ioutil.ReadFile(importFilePath)
+	fileBytes, err := os.ReadFile(importFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for certificate: %w", err)
 	}
@@ -123,7 +122,7 @@ func createCertificate(requestBody []byte, format utils.Format, alias string) er
 	return nil
 }
 
-func removeDeletedDeployedCertificates(localFiles []os.FileInfo, deployedCerts []certificate) {
+func removeDeletedDeployedCertificates(localFiles []os.DirEntry, deployedCerts []certificate) {
 
 	if len(deployedCerts) == 0 {
 		return

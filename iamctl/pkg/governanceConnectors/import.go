@@ -20,7 +20,6 @@ package governanceConnectors
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -47,7 +46,7 @@ func ImportAll(inputDirPath string) {
 		return
 	}
 
-	localCategoryDirs, err := ioutil.ReadDir(importFilePath)
+	localCategoryDirs, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.GOVERNANCE_CONNECTORS, "", fmt.Sprintf("Error reading governance connectors directory: %s", err))
 		utils.MarkResTypeFailure(utils.GOVERNANCE_CONNECTORS)
@@ -84,7 +83,7 @@ func importCategory(localCategoryPath, catName string, deployedCategories []conn
 		return fmt.Errorf("error retrieving connector list: %w", err)
 	}
 
-	localFiles, err := ioutil.ReadDir(localCategoryPath)
+	localFiles, err := os.ReadDir(localCategoryPath)
 	if err != nil {
 		return fmt.Errorf("error reading local connector files: %w", err)
 	}
@@ -124,7 +123,7 @@ func importConnector(connectorId, categoryId, filePath string, keywordMapping ma
 		return fmt.Errorf("unsupported file format for connector: %w", err)
 	}
 
-	fileBytes, err := ioutil.ReadFile(filePath)
+	fileBytes, err := os.ReadFile(filePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for connector: %w", err)
 	}

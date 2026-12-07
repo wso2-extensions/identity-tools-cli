@@ -20,7 +20,6 @@ package oidcScopes
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -35,7 +34,7 @@ func ImportAll(inputDirPath string) {
 	if utils.ShouldSkip(utils.OIDC_SCOPES) {
 		return
 	}
-	var files []os.FileInfo
+	var files []os.DirEntry
 	if _, err := os.Stat(importFilePath); os.IsNotExist(err) {
 		utils.PrintLog(utils.LogLevelInfo, utils.OIDC_SCOPES, "", "No OIDC scopes to import.")
 		return
@@ -48,7 +47,7 @@ func ImportAll(inputDirPath string) {
 		return
 	}
 
-	files, err = ioutil.ReadDir(importFilePath)
+	files, err = os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.OIDC_SCOPES, "", fmt.Sprintf("Error reading OIDC scopes directory: %s", err))
 		utils.MarkResTypeFailure(utils.OIDC_SCOPES)
@@ -81,7 +80,7 @@ func importOidcScope(scopeName string, scopeExists bool, importFilePath string) 
 		return fmt.Errorf("unsupported file format for OIDC scope: %w", err)
 	}
 
-	fileBytes, err := ioutil.ReadFile(importFilePath)
+	fileBytes, err := os.ReadFile(importFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for OIDC scope: %w", err)
 	}
@@ -135,7 +134,7 @@ func updateScope(scopeId string, requestBody []byte, format utils.Format, scopeN
 	return nil
 }
 
-func removeDeletedDeployedScopes(localFiles []os.FileInfo, deployedScopes []oidcScope) {
+func removeDeletedDeployedScopes(localFiles []os.DirEntry, deployedScopes []oidcScope) {
 
 	if len(deployedScopes) == 0 {
 		return

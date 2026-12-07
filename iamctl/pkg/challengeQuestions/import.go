@@ -20,7 +20,6 @@ package challengeQuestions
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -47,7 +46,7 @@ func ImportAll(inputDirPath string) {
 		return
 	}
 
-	files, err := ioutil.ReadDir(importFilePath)
+	files, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.CHALLENGE_QUESTIONS, "", fmt.Sprintf("Error reading challenge questions directory: %s", err))
 		utils.MarkResTypeFailure(utils.CHALLENGE_QUESTIONS)
@@ -80,7 +79,7 @@ func importChallengeSet(setId string, setExists bool, importFilePath string) err
 		return fmt.Errorf("unsupported file format for challenge question set: %w", err)
 	}
 
-	fileBytes, err := ioutil.ReadFile(importFilePath)
+	fileBytes, err := os.ReadFile(importFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for challenge question set: %w", err)
 	}
@@ -138,7 +137,7 @@ func updateChallengeSet(setId string, requestBody []byte, format utils.Format) e
 	return nil
 }
 
-func removeDeletedDeployedChallengeSets(localFiles []os.FileInfo, deployedSets []challengeSet) {
+func removeDeletedDeployedChallengeSets(localFiles []os.DirEntry, deployedSets []challengeSet) {
 
 	if len(deployedSets) == 0 {
 		return

@@ -20,7 +20,6 @@ package flows
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -99,7 +98,7 @@ func exportFlow(name, id string, outputDirPath string, formatString string) (exi
 		return false, fmt.Errorf("error while serializing flow: %w", err)
 	}
 
-	if err := ioutil.WriteFile(exportedFileName, modifiedFile, 0644); err != nil {
+	if err := os.WriteFile(exportedFileName, modifiedFile, 0644); err != nil {
 		return false, fmt.Errorf("error when writing exported content to file: %w", err)
 	}
 

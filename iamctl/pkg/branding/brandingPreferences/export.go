@@ -20,7 +20,6 @@ package brandingPreferences
 
 import (
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path/filepath"
 
@@ -81,7 +80,7 @@ func exportBrandingPreferences(outputDirPath string, formatString string) error 
 		return fmt.Errorf("error while serializing exported content: %w", err)
 	}
 
-	if err := ioutil.WriteFile(exportedFileName, modifiedFile, 0644); err != nil {
+	if err := os.WriteFile(exportedFileName, modifiedFile, 0644); err != nil {
 		return fmt.Errorf("error when writing exported content to file: %w", err)
 	}
 

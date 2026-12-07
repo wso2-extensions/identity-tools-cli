@@ -20,7 +20,7 @@ package userstores
 
 import (
 	"fmt"
-	"io/ioutil"
+	"io"
 	"mime"
 	"os"
 	"path/filepath"
@@ -112,7 +112,7 @@ func exportUserStore(userStoreId string, outputDirPath string, format string) er
 	exportedFileName := filepath.Join(outputDirPath, fileName)
 	fileInfo := utils.GetFileInfo(exportedFileName)
 
-	body, err := ioutil.ReadAll(resp.Body)
+	body, err := io.ReadAll(resp.Body)
 	if err != nil {
 		return fmt.Errorf("error while reading the response body when exporting user store: %s. %s", fileName, err)
 	}
@@ -126,7 +126,7 @@ func exportUserStore(userStoreId string, outputDirPath string, format string) er
 		return fmt.Errorf("error while processing the exported content: %s", err)
 	}
 
-	err = ioutil.WriteFile(exportedFileName, modifiedFile, 0644)
+	err = os.WriteFile(exportedFileName, modifiedFile, 0644)
 	if err != nil {
 		return fmt.Errorf("error when writing the exported content to file: %w", err)
 	}
@@ -154,7 +154,7 @@ func exportUserStoreWithCRUD(userStoreId, userStoreName, outputDirPath, formatSt
 		return fmt.Errorf("error while serializing user store: %w", err)
 	}
 
-	err = ioutil.WriteFile(exportedFileName, modifiedFile, 0644)
+	err = os.WriteFile(exportedFileName, modifiedFile, 0644)
 	if err != nil {
 		return fmt.Errorf("error when writing exported content to file: %w", err)
 	}

@@ -21,7 +21,6 @@ package applications
 import (
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"os"
 	"path"
 	"path/filepath"
@@ -65,7 +64,7 @@ func ImportAll(inputDirPath string) {
 		utils.MarkResTypeFailure(utils.APPLICATIONS)
 		return
 	}
-	files, err := ioutil.ReadDir(importFilePath)
+	files, err := os.ReadDir(importFilePath)
 	if err != nil {
 		utils.PrintLog(utils.LogLevelError, utils.APPLICATIONS, "", fmt.Sprintf("Error reading applications directory: %s", err))
 		utils.MarkResTypeFailure(utils.APPLICATIONS)
@@ -105,7 +104,7 @@ func importApp(appId, appName, importFilePath string, exportAPIExists bool) erro
 		return nil
 	}
 
-	fileBytes, err := ioutil.ReadFile(importFilePath)
+	fileBytes, err := os.ReadFile(importFilePath)
 	if err != nil {
 		return fmt.Errorf("error when reading the file for application: %s", err)
 	}
@@ -371,7 +370,7 @@ func updateInboundProtocols(appId string, localProtocols []map[string]interface{
 	return nil
 }
 
-func removeDeletedDeployedApps(localFiles []os.FileInfo, deployedApps []Application) {
+func removeDeletedDeployedApps(localFiles []os.DirEntry, deployedApps []Application) {
 
 	localAppNames := make(map[string]struct{})
 	for _, file := range localFiles {
