@@ -14,7 +14,7 @@
 # limitations under the License.
 # -----------------------------------------------------------------------
 
-VERSION?=3.0.3-SNAPSHOT
+VERSION?=3.0.4-SNAPSHOT
 
 .PHONY: install-cli
 install-cli:
